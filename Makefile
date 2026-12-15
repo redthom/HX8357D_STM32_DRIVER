@@ -2,9 +2,6 @@ project  := display_driver
 CC       := arm-none-eabi-gcc
 
 # Every .c in src/ plus the startup file in the root.
-# syscalls.c and sysmem.c are left out for now: they are newlib glue
-# (errno, _sbrk, ...) and you are linking with -nostdlib, so they would
-# only cause undefined references. Remove the filter-out when you link newlib.
 SRCS     := $(filter-out src/syscalls.c src/sysmem.c, $(wildcard src/*.c)) \
             stm32f446_startup.c
 OBJS     := $(patsubst %.c,build/%.o,$(SRCS))
