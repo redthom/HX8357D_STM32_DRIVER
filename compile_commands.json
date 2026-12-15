@@ -1,0 +1,68 @@
+[
+  {
+    "arguments": [
+      "/home/bsmith/Applications/st/stm32cubeide_2.1.1/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-gcc",
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-std=gnu11",
+      "-Wall",
+      "-g",
+      "-O0",
+      "-DSTM32F446xx",
+      "-Iinc",
+      "-Ichip_headers/CMSIS/Include",
+      "-Ichip_headers/CMSIS/Device/ST/STM32F4xx/Include",
+      "-c",
+      "-o",
+      "build/src/gpio.o",
+      "src/gpio.c"
+    ],
+    "directory": "/home/bsmith/redthom_dev/HX8357D_driver",
+    "file": "/home/bsmith/redthom_dev/HX8357D_driver/src/gpio.c",
+    "output": "/home/bsmith/redthom_dev/HX8357D_driver/build/src/gpio.o"
+  },
+  {
+    "arguments": [
+      "/home/bsmith/Applications/st/stm32cubeide_2.1.1/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-gcc",
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-std=gnu11",
+      "-Wall",
+      "-g",
+      "-O0",
+      "-DSTM32F446xx",
+      "-Iinc",
+      "-Ichip_headers/CMSIS/Include",
+      "-Ichip_headers/CMSIS/Device/ST/STM32F4xx/Include",
+      "-c",
+      "-o",
+      "build/src/main.o",
+      "src/main.c"
+    ],
+    "directory": "/home/bsmith/redthom_dev/HX8357D_driver",
+    "file": "/home/bsmith/redthom_dev/HX8357D_driver/src/main.c",
+    "output": "/home/bsmith/redthom_dev/HX8357D_driver/build/src/main.o"
+  },
+  {
+    "arguments": [
+      "/home/bsmith/Applications/st/stm32cubeide_2.1.1/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-gcc",
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-std=gnu11",
+      "-Wall",
+      "-g",
+      "-O0",
+      "-DSTM32F446xx",
+      "-Iinc",
+      "-Ichip_headers/CMSIS/Include",
+      "-Ichip_headers/CMSIS/Device/ST/STM32F4xx/Include",
+      "-c",
+      "-o",
+      "build/stm32f446_startup.o",
+      "stm32f446_startup.c"
+    ],
+    "directory": "/home/bsmith/redthom_dev/HX8357D_driver",
+    "file": "/home/bsmith/redthom_dev/HX8357D_driver/stm32f446_startup.c",
+    "output": "/home/bsmith/redthom_dev/HX8357D_driver/build/stm32f446_startup.o"
+  }
+]

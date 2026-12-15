@@ -1,0 +1,261 @@
+
+There are no discarded input sections
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x00080000         xr
+SRAM             0x20000000         0x00020000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/src/gpio.o
+LOAD build/src/main.o
+LOAD build/src/systick.o
+LOAD build/src/tim.o
+LOAD build/stm32f446_startup.o
+                0x20020000                        _estack = (ORIGIN (SRAM) + LENGTH (SRAM))
+                0x00000200                        __max_heap_size = 0x200
+                0x00000400                        __max_stack_size = 0x400
+
+.text           0x08000000      0x96c
+                0x08000000                        . = ALIGN (0x4)
+ *(.isr_vector_tbl)
+ .isr_vector_tbl
+                0x08000000      0x1c4 build/stm32f446_startup.o
+                0x08000000                vector_tbl
+ *(.text)
+ .text          0x080001c4      0x4a8 build/src/gpio.o
+                0x080001c4                gpio_init
+                0x0800032c                bs_A
+                0x080003bc                br_A
+                0x0800044c                bs_C
+                0x08000500                br_C
+                0x080005b4                set_pin_high
+                0x080005e2                reset_pin
+                0x08000610                full_bsrr_reset
+                0x0800064c                bsrr_set_8bit_port_c
+ .text          0x0800066c      0x1c4 build/src/main.o
+                0x0800066c                main
+ .text          0x08000830       0x64 build/src/systick.o
+                0x08000830                systick_msec_delay
+ .text          0x08000894       0x40 build/src/tim.o
+                0x08000894                tim2_1hz_init
+ .text          0x080008d4       0x98 build/stm32f446_startup.o
+                0x080008d4                RTC_Alarm_IRQHandler
+                0x080008d4                EXTI2_IRQHandler
+                0x080008d4                TIM8_CC_IRQHandler
+                0x080008d4                DebugMon_Handler
+                0x080008d4                FMPI2C1_EV_IRQHandler
+                0x080008d4                SPI4_IRQHandler
+                0x080008d4                TIM1_CC_IRQHandler
+                0x080008d4                DMA2_Stream5_IRQHandler
+                0x080008d4                HardFault_Handler
+                0x080008d4                DMA1_Stream5_IRQHandler
+                0x080008d4                SysTick_Handler
+                0x080008d4                PVD_IRQHandler
+                0x080008d4                SDIO_IRQHandler
+                0x080008d4                TAMP_STAMP_IRQHandler
+                0x080008d4                PendSV_Handler
+                0x080008d4                NMI_Handler
+                0x080008d4                CAN2_RX1_IRQHandler
+                0x080008d4                EXTI3_IRQHandler
+                0x080008d4                TIM8_TRG_COM_TIM14_IRQHandler
+                0x080008d4                TIM1_UP_TIM10_IRQHandler
+                0x080008d4                TIM8_UP_TIM13_IRQHandler
+                0x080008d4                I2C3_ER_IRQHandler
+                0x080008d4                EXTI0_IRQHandler
+                0x080008d4                I2C2_EV_IRQHandler
+                0x080008d4                DMA1_Stream2_IRQHandler
+                0x080008d4                CAN1_RX0_IRQHandler
+                0x080008d4                FPU_IRQHandler
+                0x080008d4                OTG_HS_WKUP_IRQHandler
+                0x080008d4                UsageFault_Handler
+                0x080008d4                CAN2_SCE_IRQHandler
+                0x080008d4                DMA2_Stream2_IRQHandler
+                0x080008d4                SPI1_IRQHandler
+                0x080008d4                TIM6_DAC_IRQHandler
+                0x080008d4                TIM1_BRK_TIM9_IRQHandler
+                0x080008d4                DCMI_IRQHandler
+                0x080008d4                CAN2_RX0_IRQHandler
+                0x080008d4                DMA2_Stream3_IRQHandler
+                0x080008d4                SAI2_IRQHandler
+                0x080008d4                USART6_IRQHandler
+                0x080008d4                USART3_IRQHandler
+                0x080008d4                CAN1_RX1_IRQHandler
+                0x080008d4                UART5_IRQHandler
+                0x080008d4                DMA2_Stream0_IRQHandler
+                0x080008d4                TIM4_IRQHandler
+                0x080008d4                QUADSPI_IRQHandler
+                0x080008d4                I2C1_EV_IRQHandler
+                0x080008d4                DMA1_Stream6_IRQHandler
+                0x080008d4                DMA1_Stream1_IRQHandler
+                0x080008d4                UART4_IRQHandler
+                0x080008d4                TIM3_IRQHandler
+                0x080008d4                RCC_IRQHandler
+                0x080008d4                TIM8_BRK_TIM12_IRQHandler
+                0x080008d4                Default_Handler
+                0x080008d4                CEC_IRQHandler
+                0x080008d4                EXTI15_10_IRQHandler
+                0x080008d4                ADC_IRQHandler
+                0x080008d4                DMA1_Stream7_IRQHandler
+                0x080008d4                TIM7_IRQHandler
+                0x080008d4                CAN2_TX_IRQHandler
+                0x080008d4                TIM5_IRQHandler
+                0x080008d4                DMA2_Stream7_IRQHandler
+                0x080008d4                I2C3_EV_IRQHandler
+                0x080008d4                EXTI9_5_IRQHandler
+                0x080008d4                RTC_WKUP_IRQHandler
+                0x080008d4                SPDIF_RX_IRQHandler
+                0x080008d4                SPI2_IRQHandler
+                0x080008d4                OTG_HS_EP1_IN_IRQHandler
+                0x080008d4                MemManage_Handler
+                0x080008d4                DMA1_Stream0_IRQHandler
+                0x080008d4                CAN1_TX_IRQHandler
+                0x080008d4                SVC_Handler
+                0x080008d4                FMPI2C1_ER_IRQHandler
+                0x080008d4                EXTI4_IRQHandler
+                0x080008d4                OTG_HS_EP1_OUT_IRQHandler
+                0x080008d4                WWDG_IRQHandler
+                0x080008d4                TIM2_IRQHandler
+                0x080008d4                OTG_FS_WKUP_IRQHandler
+                0x080008d4                TIM1_TRG_COM_TIM11_IRQHandler
+                0x080008d4                OTG_HS_IRQHandler
+                0x080008d4                EXTI1_IRQHandler
+                0x080008d4                USART2_IRQHandler
+                0x080008d4                I2C2_ER_IRQHandler
+                0x080008d4                DMA2_Stream1_IRQHandler
+                0x080008d4                CAN1_SCE_IRQHandler
+                0x080008d4                FLASH_IRQHandler
+                0x080008d4                DMA2_Stream4_IRQHandler
+                0x080008d4                BusFault_Handler
+                0x080008d4                USART1_IRQHandler
+                0x080008d4                OTG_FS_IRQHandler
+                0x080008d4                SPI3_IRQHandler
+                0x080008d4                DMA1_Stream4_IRQHandler
+                0x080008d4                I2C1_ER_IRQHandler
+                0x080008d4                FMC_IRQHandler
+                0x080008d4                DMA2_Stream6_IRQHandler
+                0x080008d4                SAI1_IRQHandler
+                0x080008d4                DMA1_Stream3_IRQHandler
+                0x080008dc                Reset_Handler
+ *(.rodata)
+                0x0800096c                        . = ALIGN (0x4)
+                0x0800096c                        _etext = .
+
+.glue_7         0x0800096c        0x0
+ .glue_7        0x0800096c        0x0 linker stubs
+
+.glue_7t        0x0800096c        0x0
+ .glue_7t       0x0800096c        0x0 linker stubs
+
+.vfp11_veneer   0x0800096c        0x0
+ .vfp11_veneer  0x0800096c        0x0 linker stubs
+
+.v4_bx          0x0800096c        0x0
+ .v4_bx         0x0800096c        0x0 linker stubs
+
+.iplt           0x0800096c        0x0
+ .iplt          0x0800096c        0x0 build/src/gpio.o
+
+.rel.dyn        0x0800096c        0x0
+ .rel.iplt      0x0800096c        0x0 build/src/gpio.o
+
+.data           0x20000000        0x0 load address 0x0800096c
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data)
+ .data          0x20000000        0x0 build/src/gpio.o
+ .data          0x20000000        0x0 build/src/main.o
+ .data          0x20000000        0x0 build/src/systick.o
+ .data          0x20000000        0x0 build/src/tim.o
+ .data          0x20000000        0x0 build/stm32f446_startup.o
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _edata = .
+
+.igot.plt       0x20000000        0x0 load address 0x0800096c
+ .igot.plt      0x20000000        0x0 build/src/gpio.o
+
+.bss            0x20000000        0x0 load address 0x0800096c
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sbss = .
+ *(.bss)
+ .bss           0x20000000        0x0 build/src/gpio.o
+ .bss           0x20000000        0x0 build/src/main.o
+ .bss           0x20000000        0x0 build/src/systick.o
+ .bss           0x20000000        0x0 build/src/tim.o
+ .bss           0x20000000        0x0 build/stm32f446_startup.o
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _ebss = .
+OUTPUT(build/display_driver.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000      0xb5a
+ .debug_info    0x00000000      0x43d build/src/gpio.o
+ .debug_info    0x0000043d      0x125 build/src/main.o
+ .debug_info    0x00000562      0x108 build/src/systick.o
+ .debug_info    0x0000066a      0x365 build/src/tim.o
+ .debug_info    0x000009cf      0x18b build/stm32f446_startup.o
+
+.debug_abbrev   0x00000000      0x40d
+ .debug_abbrev  0x00000000      0x112 build/src/gpio.o
+ .debug_abbrev  0x00000112       0x86 build/src/main.o
+ .debug_abbrev  0x00000198       0xc4 build/src/systick.o
+ .debug_abbrev  0x0000025c       0xb3 build/src/tim.o
+ .debug_abbrev  0x0000030f       0xfe build/stm32f446_startup.o
+
+.debug_aranges  0x00000000       0xa0
+ .debug_aranges
+                0x00000000       0x20 build/src/gpio.o
+ .debug_aranges
+                0x00000020       0x20 build/src/main.o
+ .debug_aranges
+                0x00000040       0x20 build/src/systick.o
+ .debug_aranges
+                0x00000060       0x20 build/src/tim.o
+ .debug_aranges
+                0x00000080       0x20 build/stm32f446_startup.o
+
+.debug_line     0x00000000      0xd22
+ .debug_line    0x00000000      0x415 build/src/gpio.o
+ .debug_line    0x00000415      0x245 build/src/main.o
+ .debug_line    0x0000065a      0x251 build/src/systick.o
+ .debug_line    0x000008ab      0x233 build/src/tim.o
+ .debug_line    0x00000ade      0x244 build/stm32f446_startup.o
+
+.debug_str      0x00000000      0x3f1
+ .debug_str     0x00000000      0x3f1 build/src/gpio.o
+                                0x2ff (size before relaxing)
+ .debug_str     0x000003f1      0x1b1 build/src/main.o
+ .debug_str     0x000003f1      0x167 build/src/systick.o
+ .debug_str     0x000003f1      0x2a1 build/src/tim.o
+ .debug_str     0x000003f1      0x1be build/stm32f446_startup.o
+
+.comment        0x00000000       0x43
+ .comment       0x00000000       0x43 build/src/gpio.o
+                                 0x44 (size before relaxing)
+ .comment       0x00000043       0x44 build/src/main.o
+ .comment       0x00000043       0x44 build/src/systick.o
+ .comment       0x00000043       0x44 build/src/tim.o
+ .comment       0x00000043       0x44 build/stm32f446_startup.o
+
+.ARM.attributes
+                0x00000000       0x2e
+ .ARM.attributes
+                0x00000000       0x2e build/src/gpio.o
+ .ARM.attributes
+                0x0000002e       0x2e build/src/main.o
+ .ARM.attributes
+                0x0000005c       0x2e build/src/systick.o
+ .ARM.attributes
+                0x0000008a       0x2e build/src/tim.o
+ .ARM.attributes
+                0x000000b8       0x2e build/stm32f446_startup.o
+
+.debug_frame    0x00000000      0x224
+ .debug_frame   0x00000000      0x14c build/src/gpio.o
+ .debug_frame   0x0000014c       0x2c build/src/main.o
+ .debug_frame   0x00000178       0x34 build/src/systick.o
+ .debug_frame   0x000001ac       0x2c build/src/tim.o
+ .debug_frame   0x000001d8       0x4c build/stm32f446_startup.o
