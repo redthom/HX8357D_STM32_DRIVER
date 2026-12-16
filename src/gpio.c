@@ -74,6 +74,9 @@ void gpio_init(void)
     /* Set PA4 to output mode */
     GPIOA->MODER |=(1U<<8);
     GPIOA->MODER &=~(1U<<9);
+    /* Set PA5 to output mode */
+    GPIOA->MODER |=(1U<<10);
+    GPIOA->MODER &=~(1U<<11);
     /* Set PA8 to output mode */
     GPIOA->MODER |=(1U<<16);
     GPIOA->MODER &=~(1U<<17);
@@ -94,6 +97,9 @@ void bs_A(uint32_t pin)
 	case 4:
 	    GPIOA->BSRR |= PA4_BS;
 	    break;
+	case 5:
+	    GPIOA->BSRR |= LED_BS5;
+	    break;
 	case 8:
 	    GPIOA->BSRR |= PA8_BS;
 	    break;
@@ -113,6 +119,9 @@ void br_A(uint32_t pin)
 	    break;
 	case 4:
 	    GPIOA->BSRR |= PA4_BR;
+	    break;
+	case 5:
+	    GPIOA->BSRR |= LED_BR5;
 	    break;
 	case 8:
 	    GPIOA->BSRR |= PA8_BR;
@@ -185,7 +194,7 @@ void br_C(uint32_t pin)
     }
 }
 
-void set_pin_high(char port, uint32_t pin)
+void set_pin(char port, uint32_t pin)
 {
     if (port == 'A') {
 	bs_A(pin);
@@ -201,7 +210,7 @@ void reset_pin(char port, uint32_t pin)
 	br_C(pin);
     }
 }
-void full_bsrr_reset(char port)
+void reset_port(char port)
 {
     if (port == 'C') {
 	GPIOC->BSRR = 0xFFFF0000;
@@ -209,7 +218,7 @@ void full_bsrr_reset(char port)
 	GPIOA->BSRR = 0xFFFF0000;
     }
 }
-void bsrr_set_8bit_port_c(uint8_t bit_map)
+void send_8bit_port_c(uint8_t bit_map)
 {
     GPIOC->BSRR = bit_map;
 }
