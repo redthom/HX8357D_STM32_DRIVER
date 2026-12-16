@@ -114,6 +114,9 @@
 
 #define CLEAR_COMMAND()		reset_port('C')
 #define SEND_COMMAND(BIT_MAP)	send_8bit_port_c(BIT_MAP)
+#define CLEAR_BUS()		reset_port('C')
+#define SEND_DATA(BIT_MAP)	send_8bit_port_c(BIT_MAP)
+
 
 void init_display(void)
 {
@@ -130,7 +133,7 @@ void init_display(void)
     send_command(SLPOUT);      /* exit sleep */
     systick_msec_delay(120);   /* wait */
     send_command(COLMOD);      /* set pixel format */
-    send_command(WRCABC);      /* set to 16-bit color */
+    send_data(0x55);           /* set to 16-bit color */
     send_command(DISPON);      /* display on */
     CS_HIGH();
 }
@@ -147,8 +150,8 @@ void send_command(uint8_t command)
 void send_data(uint8_t data)
 {
     CD_HIGH();
-    CLEAR_COMMAND();
-    SEND_COMMAND(data);
+    CLEAR_BUS();
+    SEND_DATA(data);
     WR_LOW();
     WR_HIGH();
 }

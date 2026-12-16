@@ -1,6 +1,7 @@
 #include "gpio.h"
 #include "systick.h"
 #include "hx.h"
+#include "colordef.h"
 
 #define DELAY 150
 #define LOW_TO_HIGH_DELAY 25
@@ -18,22 +19,22 @@ int main(void)
 
     send_command(0x2A); /* set columns */
     send_data(0x00);
-    send_data(0x0A);
     send_data(0x00);
-    send_data(0x6D);
+    send_data(0x01);
+    send_data(0x3F);
 
     send_command(0x2B); /* set rows */
     send_data(0x00);
-    send_data(0x14);
     send_data(0x00);
-    send_data(0x45);
+    send_data(0x01);
+    send_data(0xDF);
 
     send_command(0x2C); /* memory write */
 
-    for (int i = 0; i < 5000; i++)
+    for (uint32_t i = 0; i < 320UL * 480UL; i++)
     {
-	send_data(0xF8);
-	send_data(0x00);
+	send_data(COLOR_CYAN_HI);
+	send_data(COLOR_CYAN_LO);
     }
 
     while (1)
