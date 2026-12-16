@@ -12,7 +12,7 @@ INCLUDES := -Iinc \
 
 # -DSTM32F446xx tells stm32f4xx.h which device header to pull in.
 # -MMD -MP write .d files so editing a header triggers a rebuild.
-CFLAGS   := -mcpu=cortex-m4 -mthumb -std=gnu11 -Wall -g -O0 \
+CFLAGS   := -mcpu=cortex-m4 -mthumb -std=gnu11 -Wall -g -Og \
             -DSTM32F446xx $(INCLUDES) -MMD -MP
 LDFLAGS  := -mcpu=cortex-m4 -mthumb -nostdlib -T stm32_ls.ld \
             -Wl,-Map=build/$(project).map

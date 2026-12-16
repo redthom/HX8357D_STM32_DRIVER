@@ -14,28 +14,8 @@ int main(void)
 
     /* Draw rectangle */
 
-    reset_pin('A', 0);
-    systick_msec_delay(DELAY);
-
-    send_command(0x2A); /* set columns */
-    send_data(0x00);
-    send_data(0x00);
-    send_data(0x01);
-    send_data(0x3F);
-
-    send_command(0x2B); /* set rows */
-    send_data(0x00);
-    send_data(0x00);
-    send_data(0x01);
-    send_data(0xDF);
-
-    send_command(0x2C); /* memory write */
-
-    for (uint32_t i = 0; i < 320UL * 480UL; i++)
-    {
-	send_data(COLOR_CYAN_HI);
-	send_data(COLOR_CYAN_LO);
-    }
+    set_full_screen_color(COLOR_CYAN_HI, COLOR_CYAN_LO);
+    set_full_screen_color(COLOR_YELLOW_HI, COLOR_YELLOW_LO);
 
     while (1)
     {

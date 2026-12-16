@@ -101,16 +101,11 @@
 #define GETSPIREAD	0xFF /* Get SPI Read Data */
 
 /* HX8357D Pin Setter Commands */
-#define CS_HIGH()	set_pin('A', 0)
-#define CS_LOW()	reset_pin('A', 0)
-#define CD_HIGH()	set_pin('A', 1)
-#define CD_LOW()	reset_pin('A', 1)
-#define WR_HIGH()	set_pin('A', 4)
-#define WR_LOW()	reset_pin('A', 4)
-#define RD_HIGH()	set_pin('A', 8)
-#define RD_LOW()	reset_pin('A', 8)
-#define RST_HIGH()	set_pin('A', 9)
-#define RST_LOW()	reset_pin('A', 9)
+#define CS_PIN  (1U << 0)   /* PA0 */
+#define CD_PIN  (1U << 1)   /* PA1 */
+#define WR_PIN  (1U << 4)   /* PA4 */
+#define RD_PIN  (1U << 8)   /* PA8 */
+#define RST_PIN (1U << 9)   /* PA9 */
 
 #define CLEAR_COMMAND()		reset_port('C')
 #define SEND_COMMAND(BIT_MAP)	send_8bit_port_c(BIT_MAP)
@@ -118,41 +113,87 @@
 #define SEND_DATA(BIT_MAP)	send_8bit_port_c(BIT_MAP)
 
 
+static inline uint32_t bus_value(uint8_t b)
+{
+    return (uint32_t)b | ((uint32_t)(uint8_t)~b << 16);
+}
+
+void hx_fill(uint8_t hi, uint8_t lo, uint32_t count)
+{
+    uint32_t bus_hi = bus_value(hi);
+    uint32_t bus_lo = bus_value(lo);
+
+    GPIOA->BSRR = CD_PIN;
+    while (count--) {
+        GPIOC->BSRR = bus_hi;
+        GPIOA->BSRR = WR_PIN << 16;
+    __NOP(); __NOP(); __NOP(); __NOP();
+        GPIOA->BSRR = WR_PIN;
+        GPIOC->BSRR = bus_lo;
+        GPIOA->BSRR = WR_PIN << 16;
+    __NOP(); __NOP(); __NOP(); __NOP();
+        GPIOA->BSRR = WR_PIN;
+    }
+}
+
+
 void init_display(void)
 {
-    reset_port('A');
-    reset_port('C');
-    CS_HIGH();
-    RD_HIGH();
-    RST_HIGH();
-    RST_LOW();
-    systick_msec_delay(1);     /* wait */
-    RST_HIGH();
-    systick_msec_delay(120);   /* wait */
-    CS_LOW();
+    /* Set CS, RD and RST high */
+    GPIOA->BSRR = CS_PIN;
+    GPIOA->BSRR = RD_PIN;
+    GPIOA->BSRR = RST_PIN;
+    /* Set RST low */
+    GPIOA->BSRR = RST_PIN << 16;
+    systick_msec_delay(1);
+    GPIOA->BSRR = RST_PIN;
+    systick_msec_delay(120);
+    GPIOA->BSRR = CS_PIN << 16;
     send_command(SLPOUT);      /* exit sleep */
-    systick_msec_delay(120);   /* wait */
+    systick_msec_delay(120);
     send_command(COLMOD);      /* set pixel format */
     send_data(0x55);           /* set to 16-bit color */
     send_command(DISPON);      /* display on */
-    CS_HIGH();
+    GPIOA->BSRR = CS_PIN;
 }
 
 void send_command(uint8_t command)
 {
-    CD_LOW();
-    CLEAR_COMMAND();
-    SEND_COMMAND(command);
-    WR_LOW();
-    WR_HIGH();
+    uint8_t bus_cmd = bus_value(command);
+    GPIOA->BSRR = CD_PIN << 16;
+    SEND_COMMAND(bus_cmd);
+    GPIOA->BSRR = WR_PIN << 16;
+    __NOP(); __NOP(); __NOP(); __NOP();
+    GPIOA->BSRR = WR_PIN;
 }
 
 void send_data(uint8_t data)
 {
-    CD_HIGH();
-    CLEAR_BUS();
-    SEND_DATA(data);
-    WR_LOW();
-    WR_HIGH();
+    uint8_t bus_data = bus_value(data);
+    GPIOA->BSRR = CD_PIN;
+    SEND_COMMAND(bus_data);
+    GPIOA->BSRR = WR_PIN << 16;
+    __NOP(); __NOP(); __NOP(); __NOP();
+    GPIOA->BSRR = WR_PIN;
 }
 
+void set_full_screen_color(uint8_t color_high, uint8_t color_low)
+{
+    reset_pin('A', 0);
+
+    send_command(0x2A); /* set columns */
+    send_data(0x00);
+    send_data(0x00);
+    send_data(0x01);
+    send_data(0x3F);
+
+    send_command(0x2B); /* set rows */
+    send_data(0x00);
+    send_data(0x00);
+    send_data(0x01);
+    send_data(0xDF);
+
+    send_command(0x2C); /* memory write */
+
+    hx_fill(color_high, color_low, 320UL * 480UL);
+}

@@ -89,22 +89,22 @@ void bs_A(uint32_t pin)
 {
     switch (pin) {
 	case 0:
-	    GPIOA->BSRR |= PA0_BS;
+	    GPIOA->BSRR = PA0_BS;
 	    break;
 	case 1:
-	    GPIOA->BSRR |= PA1_BS;
+	    GPIOA->BSRR = PA1_BS;
 	    break;
 	case 4:
-	    GPIOA->BSRR |= PA4_BS;
+	    GPIOA->BSRR = PA4_BS;
 	    break;
 	case 5:
-	    GPIOA->BSRR |= LED_BS5;
+	    GPIOA->BSRR = LED_BS5;
 	    break;
 	case 8:
-	    GPIOA->BSRR |= PA8_BS;
+	    GPIOA->BSRR = PA8_BS;
 	    break;
 	case 9:
-	    GPIOA->BSRR |= PA9_BS;
+	    GPIOA->BSRR = PA9_BS;
 	    break;
     }
 }
@@ -112,22 +112,22 @@ void br_A(uint32_t pin)
 {
     switch (pin) {
 	case 0:
-	    GPIOA->BSRR |= PA0_BR;
+	    GPIOA->BSRR = PA0_BR;
 	    break;
 	case 1:
-	    GPIOA->BSRR |= PA1_BR;
+	    GPIOA->BSRR = PA1_BR;
 	    break;
 	case 4:
-	    GPIOA->BSRR |= PA4_BR;
+	    GPIOA->BSRR = PA4_BR;
 	    break;
 	case 5:
-	    GPIOA->BSRR |= LED_BR5;
+	    GPIOA->BSRR = LED_BR5;
 	    break;
 	case 8:
-	    GPIOA->BSRR |= PA8_BR;
+	    GPIOA->BSRR = PA8_BR;
 	    break;
 	case 9:
-	    GPIOA->BSRR |= PA9_BR;
+	    GPIOA->BSRR = PA9_BR;
 	    break;
     }
 }
@@ -135,28 +135,28 @@ void bs_C(uint32_t pin)
 {
     switch (pin) {
 	case 0:
-	    GPIOC->BSRR |= PC0_BS;
+	    GPIOC->BSRR = PC0_BS;
 	    break;
 	case 1:
-	    GPIOC->BSRR |= PC1_BS;
+	    GPIOC->BSRR = PC1_BS;
 	    break;
 	case 2:
-	    GPIOC->BSRR |= PC2_BS;
+	    GPIOC->BSRR = PC2_BS;
 	    break;
 	case 3:
-	    GPIOC->BSRR |= PC3_BS;
+	    GPIOC->BSRR = PC3_BS;
 	    break;
 	case 4:
-	    GPIOC->BSRR |= PC4_BS;
+	    GPIOC->BSRR = PC4_BS;
 	    break;
 	case 5:
-	    GPIOC->BSRR |= PC5_BS;
+	    GPIOC->BSRR = PC5_BS;
 	    break;
 	case 6:
-	    GPIOC->BSRR |= PC6_BS;
+	    GPIOC->BSRR = PC6_BS;
 	    break;
 	case 7:
-	    GPIOC->BSRR |= PC7_BS;
+	    GPIOC->BSRR = PC7_BS;
 	    break;
 	default:
 	    break;
@@ -166,28 +166,28 @@ void br_C(uint32_t pin)
 {
     switch (pin) {
 	case 0:
-	    GPIOC->BSRR |= PC0_BR;
+	    GPIOC->BSRR = PC0_BR;
 	    break;
 	case 1:
-	    GPIOC->BSRR |= PC1_BR;
+	    GPIOC->BSRR = PC1_BR;
 	    break;
 	case 2:
-	    GPIOC->BSRR |= PC2_BR;
+	    GPIOC->BSRR = PC2_BR;
 	    break;
 	case 3:
-	    GPIOC->BSRR |= PC3_BR;
+	    GPIOC->BSRR = PC3_BR;
 	    break;
 	case 4:
-	    GPIOC->BSRR |= PC4_BR;
+	    GPIOC->BSRR = PC4_BR;
 	    break;
 	case 5:
-	    GPIOC->BSRR |= PC5_BR;
+	    GPIOC->BSRR = PC5_BR;
 	    break;
 	case 6:
-	    GPIOC->BSRR |= PC6_BR;
+	    GPIOC->BSRR = PC6_BR;
 	    break;
 	case 7:
-	    GPIOC->BSRR |= PC7_BR;
+	    GPIOC->BSRR = PC7_BR;
 	    break;
 	default:
 	    break;
