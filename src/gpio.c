@@ -218,7 +218,3 @@ void reset_port(char port)
 	GPIOA->BSRR = 0xFFFF0000;
     }
 }
-void send_8bit_port_c(uint8_t bit_map)
-{
-    GPIOC->BSRR = bit_map;
-}

@@ -107,12 +107,6 @@
 #define RD_PIN  (1U << 8)   /* PA8 */
 #define RST_PIN (1U << 9)   /* PA9 */
 
-#define CLEAR_COMMAND()		reset_port('C')
-#define SEND_COMMAND(BIT_MAP)	send_8bit_port_c(BIT_MAP)
-#define CLEAR_BUS()		reset_port('C')
-#define SEND_DATA(BIT_MAP)	send_8bit_port_c(BIT_MAP)
-
-
 static inline uint32_t bus_value(uint8_t b)
 {
     return (uint32_t)b | ((uint32_t)(uint8_t)~b << 16);
@@ -159,9 +153,8 @@ void init_display(void)
 
 void send_command(uint8_t command)
 {
-    uint8_t bus_cmd = bus_value(command);
     GPIOA->BSRR = CD_PIN << 16;
-    SEND_COMMAND(bus_cmd);
+    GPIOC->BSRR = bus_value(command);
     GPIOA->BSRR = WR_PIN << 16;
     __NOP(); __NOP(); __NOP(); __NOP();
     GPIOA->BSRR = WR_PIN;
@@ -169,9 +162,8 @@ void send_command(uint8_t command)
 
 void send_data(uint8_t data)
 {
-    uint8_t bus_data = bus_value(data);
     GPIOA->BSRR = CD_PIN;
-    SEND_COMMAND(bus_data);
+    GPIOC->BSRR = bus_value(data);
     GPIOA->BSRR = WR_PIN << 16;
     __NOP(); __NOP(); __NOP(); __NOP();
     GPIOA->BSRR = WR_PIN;
