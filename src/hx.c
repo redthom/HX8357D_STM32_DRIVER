@@ -169,6 +169,31 @@ void send_data(uint8_t data)
     GPIOA->BSRR = WR_PIN;
 }
 
+void draw_rectangle(uint8_t column_left_high, uint8_t column_left_low,
+		    uint8_t column_right_high, uint8_t column_right_low,
+		    uint8_t row_top_high, uint8_t row_top_low, uint8_t row_bottom_high,
+		    uint8_t row_bottom_low, uint8_t color_high, uint8_t color_low,
+		    uint32_t area)
+{
+    reset_pin('A', 0);
+
+    send_command(0x2A); /* set columns */
+    send_data(column_left_high);
+    send_data(column_left_low);
+    send_data(column_right_high);
+    send_data(column_right_low);
+
+    send_command(0x2B); /* set rows */
+    send_data(row_top_high);
+    send_data(row_top_low);
+    send_data(row_bottom_high);
+    send_data(row_bottom_low);
+
+    send_command(0x2C); /* memory write */
+
+    hx_fill(color_high, color_low, area);
+}
+
 void set_full_screen_color(uint8_t color_high, uint8_t color_low)
 {
     reset_pin('A', 0);
