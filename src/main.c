@@ -6,32 +6,12 @@
 int main(void)
 {
     gpio_init();
-
     init_display();
 
-    /* Draw rectangle */
+    set_full_screen_color(COLOR_GRAY_HI, COLOR_GRAY_LO);
 
     while (1)
     {
-	set_full_screen_color(COLOR_CYAN_HI, COLOR_CYAN_LO);
-	systick_msec_delay(100);
-	set_full_screen_color(COLOR_YELLOW_HI, COLOR_YELLOW_LO);
-	systick_msec_delay(100);
-	set_full_screen_color(COLOR_MAGENTA_HI, COLOR_MAGENTA_LO);
-	systick_msec_delay(100);
-	set_full_screen_color(COLOR_GRAY_HI, COLOR_GRAY_LO);
-	systick_msec_delay(100);
-	set_full_screen_color(COLOR_GREEN_HI, COLOR_GREEN_LO);
-	systick_msec_delay(100);
-	set_full_screen_color(COLOR_BLUE_HI, COLOR_BLUE_LO);
-	systick_msec_delay(100);
-	set_full_screen_color(COLOR_BLACK_HI, COLOR_BLACK_LO);
-	systick_msec_delay(100);
-	set_full_screen_color(COLOR_WHITE_HI, COLOR_WHITE_LO);
-	systick_msec_delay(100);
-	set_full_screen_color(COLOR_RED_HI, COLOR_RED_LO);
-	systick_msec_delay(100);
+	draw_rectangle(0x00, 0x50, 0xD0, 0xF0, 0x00, 0x50, 0x10, 0x50, COLOR_BLACK_HI, COLOR_BLACK_LO, (0xD0F0 - 0x0050) * (0x1050 - 0x0050));
     }
-
-    return 0;
 }

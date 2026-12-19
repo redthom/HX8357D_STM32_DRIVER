@@ -2,7 +2,7 @@ project  := display_driver
 CC       := arm-none-eabi-gcc
 
 # Every .c in src/ plus the startup file in the root.
-SRCS     := $(filter-out src/syscalls.c src/sysmem.c, $(wildcard src/*.c)) \
+SRCS     := $($(wildcard src/*.c)) \
             stm32f446_startup.c
 OBJS     := $(patsubst %.c,build/%.o,$(SRCS))
 
